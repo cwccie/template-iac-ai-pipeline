@@ -1,0 +1,32 @@
+services:
+  pipeline-api:
+    build: .
+    ports:
+      - "8000:8000"
+    command: ["pipeline", "--help"]
+    environment:
+      - LOG_LEVEL=info
+
+  scanner:
+    build: .
+    ports:
+      - "8001:8001"
+    command: ["scan", "--help"]
+    environment:
+      - LOG_LEVEL=info
+
+  cost-engine:
+    build: .
+    ports:
+      - "8002:8002"
+    command: ["cost", "--help"]
+    environment:
+      - LOG_LEVEL=info
+
+  dashboard:
+    build: .
+    ports:
+      - "8080:8080"
+    command: ["--version"]
+    environment:
+      - LOG_LEVEL=info
